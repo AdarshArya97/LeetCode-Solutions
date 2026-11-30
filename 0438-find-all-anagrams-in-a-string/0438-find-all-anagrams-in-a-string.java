@@ -3,15 +3,12 @@ class Solution {
         List<Integer> ans = new ArrayList<>();
         int n = s.length();
         int m = p.length();
-        if(n<m){
-            return ans;
-        }
+        if(m>n) return ans;
         int[] freq = new int[26];
-        for(int i=0;i<m;i++){
-            char ch = p.charAt(i);
+        for(char ch:p.toCharArray()){
             freq[ch-'a']++;
         }
-        int left = 0;
+        int left =0;
         for(int right =0;right<n;right++){
             freq[s.charAt(right)-'a']--;
             if(right-left+1>m){
@@ -29,10 +26,8 @@ class Solution {
                 if(valid){
                     ans.add(left);
                 }
-
             }
         }
         return ans;
-        
     }
 }
