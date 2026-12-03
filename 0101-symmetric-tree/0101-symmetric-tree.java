@@ -27,8 +27,9 @@ class Solution {
         if(p==null && q==null) return true;
         if(p==null || q==null) return false;
         if(p.val!=q.val) return false;
-        return same(p.left, q.left) &&
-               same(p.right, q.right);
+        if(same(p.left,q.left)==false) return false;
+        if(same(p.right,q.right)==false) return false;
+        return true;
 
 
         
