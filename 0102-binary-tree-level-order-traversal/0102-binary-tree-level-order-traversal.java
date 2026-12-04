@@ -14,30 +14,30 @@
  * }
  */
 class Solution {
+    public int levels(TreeNode root){
+        if(root==null) return 0;
+        return 1+ Math.max(levels(root.left),levels(root.right));
+    }
+    public void nthLevel(TreeNode root , int level , int lvl,List<Integer> arr){
+        if(root==null) return ;
+        if(level==lvl){
+            arr.add(root.val);
+        }
+        nthLevel(root.left,level+1,lvl,arr);
+        nthLevel(root.right,level+1,lvl,arr);
+
+
+    }
+    
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
-        if(root==null){
-            return ans;
-        }
-        Queue<TreeNode> q = new LinkedList<>();
-        q.add(root);
-        while(!q.isEmpty()){
-            int size = q.size();
-            List<Integer> list = new ArrayList<>();
-            for(int i=0;i<size;i++){
-                TreeNode curr = q.poll();
-                list.add(curr.val);
-                if(curr.left!=null){
-                    q.add(curr.left);
-                }
-                if(curr.right!=null){
-                    q.add(curr.right);
-                }
-                
-            }
-            ans.add(list);
-            
+        int lvl = levels(root);
+        for(int i=0;i<lvl;i++){
+            List<Integer> arr = new ArrayList<>();
+            nthLevel(root,0,i,arr);
+            ans.add(arr);
         }
         return ans;
+        
     }
 }
