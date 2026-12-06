@@ -14,15 +14,22 @@
  * }
  */
 class Solution {
-    public void Inorder(TreeNode root , List<Integer> list){
-        if(root ==null) return ;
-        Inorder(root.left,list);
-        list.add(root.val);
-        Inorder(root.right,list);
-    }
     public List<Integer> inorderTraversal(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        Inorder(root,list);
-        return list;
+        List<Integer> ans = new ArrayList<>();
+        Stack<TreeNode> st = new Stack<>();
+        TreeNode temp = root;
+        while(true){
+            if(temp!=null){
+                st.push(temp);
+                temp = temp.left;
+            }
+            else{
+                if(st.isEmpty())break;
+                TreeNode top = st.pop();
+                ans.add(top.val);
+                temp = top.right;
+            }
+        }
+        return ans;
     }
 }
