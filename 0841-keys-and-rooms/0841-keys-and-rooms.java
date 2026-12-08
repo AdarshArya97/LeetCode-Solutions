@@ -3,7 +3,8 @@ class Solution {
         int n = adj.size();
         boolean[] visited = new boolean[n];
         visited[0] = true;
-        bfs(0,adj,visited);
+        // bfs(0,adj,visited);
+        dfs(0,adj,visited);
         for(boolean ele : visited){
             if(ele == false) return false;
         }
@@ -19,6 +20,14 @@ class Solution {
                     visited[ele] = true;
                     q.add(ele);
                 }
+            }
+        }
+    }
+    public void dfs(int start , List<List<Integer>> adj , boolean[]visited){
+        visited[start]=true;
+        for(int ele : adj.get(start)){
+            if(!visited[ele]){
+                dfs(ele,adj,visited);
             }
         }
     }
