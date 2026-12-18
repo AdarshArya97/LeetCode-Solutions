@@ -1,38 +1,37 @@
 class Solution {
+    static boolean ans;
     public boolean canFinish(int n, int[][] pre) {
+        ans = true;
         List<List<Integer>> adj = new ArrayList<>();
         for(int i=0;i<n;i++){
             adj.add(new ArrayList<>());
         }
-        int[] indegree = new int[n];
-        boolean[] vis = new boolean[n];
         for(int i=0;i<pre.length;i++){
             int a = pre[i][0];
             int b = pre[i][1];
             adj.get(b).add(a);
-            indegree[a]++;
+            
         }
-        Queue<Integer> q = new LinkedList<>();
-        List<Integer> ans = new ArrayList<>();
+        boolean[] vis = new boolean[n];
+        boolean[] path = new boolean[n];
         for(int i=0;i<n;i++){
-            if(indegree[i]==0){
-                q.add(i);
-                vis[i]=true;
-            } 
-        }
-        while(!q.isEmpty()){
-            int front = q.remove();
-            ans.add(front);
-            for(int ele : adj.get(front)){
-                indegree[ele]--;
-                if(indegree[ele]==0){
-                    q.add(ele);
-                    vis[ele]=true;
-                }
+            if(vis[i]==false){
+                dfs(i,adj,vis,path);
             }
         }
-        if(ans.size()==n) return true;
-        else return false;
+        return ans;
 
-    }
+    } 
+    public void dfs(int i , List<List<Integer>> adj,boolean[] vis,boolean[] path){
+        vis[i]=true;
+        path[i]=true;
+        for(int ele : adj.get(i)){
+            if(path[ele]==true){
+                ans = false; //false means cycle
+                return ;
+            }
+            if(vis[ele]==false)dfs(ele,adj,vis,path);
+        }
+        path[i]=false;
+    }   
 }
